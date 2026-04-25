@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextGen Digital — Growth Agency for Small Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --surface: #0d1120;
+    --card: #111827;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #f0f4ff;
+    --muted: #6b7a99;
+    --border: rgba(255,255,255,0.07);
+    --glow: 0 0 40px rgba(0,229,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5vw;
+    backdrop-filter: blur(20px);
+    background: rgba(5,8,16,0.7);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #050810;
+    padding: 0.6rem 1.4rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 5vw 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Gradient orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(0,229,255,0.08); top: -100px; left: -100px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(124,58,237,0.1); bottom: -50px; right: -80px; animation-delay: 3s; }
+  .orb3 { width: 300px; height: 300px; background: rgba(245,158,11,0.06); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 5s; }
+
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(30px, 20px) scale(1.05); }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    color: var(--accent);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .badge::before { content: '●'; animation: pulse 2s infinite; }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    max-width: 900px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 .line-accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-top: 1.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #050810;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 0 30px rgba(0,229,255,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,229,255,0.5); }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    background: rgba(255,255,255,0.03);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.01);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .marquee-item {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .marquee-item::after { content: '✦'; color: var(--accent); font-size: 0.6rem; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    max-width: 600px;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-top: 1rem;
+    font-weight: 300;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--surface); }
+  .services-header { max-width: 1200px; margin: 0 auto 3.5rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover { background: #161d2e; }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+  .service-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+  }
+  .service-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.2rem;
+    background: rgba(0,229,255,0.06);
+    border: 1px solid rgba(0,229,255,0.15);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .why-visual {
+    position: relative;
+    height: 420px;
+  }
+
+  .why-card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: transform 0.3s;
+  }
+  .why-card:hover { transform: translateY(-4px); }
+  .why-card.c1 { top: 0; left: 0; width: 200px; }
+  .why-card.c2 { top: 80px; right: 0; width: 220px; }
+  .why-card.c3 { bottom: 0; left: 60px; width: 240px; }
+
+  .why-card-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .why-card p { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+
+  .why-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+  .why-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .why-list .check {
+    width: 22px; height: 22px;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── PROCESS ── */
+  #process { background: var(--surface); }
+  .process-inner { max-width: 1000px; margin: 0 auto; }
+  .process-steps {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .step {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem 0;
+    align-items: flex-start;
+    position: relative;
+  }
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 1rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .step-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .step-body p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; font-weight: 300; }
+
+  /* ── PRICING ── */
+  #pricing { max-width: 1200px; margin: 0 auto; }
+  .pricing-header { margin-bottom: 3rem; }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .pricing-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-card.featured {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+  .pricing-card.featured::before {
+    content: 'Most Popular';
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--accent);
+    color: #050810;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+  .pricing-card:hover { transform: translateY(-4px); }
+
+  .price-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .price-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0.5rem 0;
+  }
+  .price-amount span { font-size: 1rem; color: var(--muted); font-weight: 400; font-family: 'DM Sans', sans-serif; }
+  .price-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; line-height: 1.6; }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .price-features li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .price-features li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+  .price-btn {
+    display: block;
+    text-align: center;
+    margin-top: 2rem;
+    padding: 0.85rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .price-btn-outline { border: 1px solid var(--border); color: var(--text); }
+  .price-btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .price-btn-solid { background: var(--accent); color: #050810; }
+  .price-btn-solid:hover { opacity: 0.85; }
+
+  /* ── CTA BANNER ── */
+  .cta-section {
+    background: var(--surface);
+    padding: 6rem 5vw;
+  }
+  .cta-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0,229,255,0.05), rgba(124,58,237,0.05));
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-inner::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,229,255,0.08), transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -1px; }
+  .cta-inner p { color: var(--muted); margin: 1rem 0 2rem; font-size: 1rem; font-weight: 300; }
+
+  /* ── CONTACT ── */
+  #contact { max-width: 900px; margin: 0 auto; }
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .contact-info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.2s;
+    text-decoration: none;
+  }
+  .contact-info-card:hover { border-color: var(--accent); }
+  .ci-icon {
+    width: 40px; height: 40px;
+    background: rgba(0,229,255,0.08);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .ci-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+  .ci-value { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--accent); }
+  .form-group select option { background: var(--card); }
+  .form-submit {
+    background: var(--accent);
+    color: #050810;
+    border: none;
+    padding: 1rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Syne', sans-serif;
+  }
+  .form-submit:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5vw 2rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+  .footer-brand p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin-top: 0.75rem; font-weight: 300; }
+  .footer-col h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--text); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 2.5rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    #why { grid-template-columns: 1fr; padding: 4rem 5vw; }
+    .why-visual { height: 280px; }
+    .contact-wrap { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media(max-width: 600px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .stats-bar { gap: 2rem; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Next<span>Gen</span> Digital</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="badge">🚀 Digital Growth Partner for Small Business</div>
+
+  <h1>
+    We Build Brands That<br>
+    <span class="line-accent">Grow & Convert</span>
+  </h1>
+  <p class="hero-sub">
+    From stunning websites to AI-powered tools — we handle your entire digital presence so you can focus on what you do best.
+  </p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Start Your Project</a>
+    <a href="#services" class="btn-ghost">View Services</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Projects Delivered</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Client Satisfaction</div></div>
+    <div class="stat"><div class="stat-num">5×</div><div class="stat-label">Avg ROI Boost</div></div>
+    <div class="stat"><div class="stat-num">24h</div><div class="stat-label">Response Time</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Website Design</span>
+    <span class="marquee-item">Digital Marketing</span>
+    <span class="marquee-item">Social Media Content</span>
+    <span class="marquee-item">SEO Optimization</span>
+    <span class="marquee-item">Logo Design</span>
+    <span class="marquee-item">AI Chatbots & Tools</span>
+    <span class="marquee-item">Brand Strategy</span>
+    <span class="marquee-item">Lead Generation</span>
+    <span class="marquee-item">Website Design</span>
+    <span class="marquee-item">Digital Marketing</span>
+    <span class="marquee-item">Social Media Content</span>
+    <span class="marquee-item">SEO Optimization</span>
+    <span class="marquee-item">Logo Design</span>
+    <span class="marquee-item">AI Chatbots & Tools</span>
+    <span class="marquee-item">Brand Strategy</span>
+    <span class="marquee-item">Lead Generation</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Everything Your Business Needs to Dominate Online</h2>
+    <p class="section-sub">Six powerful services, one strategic partner. No fragmented agencies, no confusion.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-icon">🌐</span>
+      <h3>Website Design & Development</h3>
+      <p>Custom, fast-loading websites built to convert visitors into paying customers. Mobile-first, SEO-ready, and built to impress.</p>
+      <span class="service-tag">From ₹8,000</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📈</span>
+      <h3>Digital Marketing</h3>
+      <p>Data-driven ad campaigns on Google and Meta that put your business in front of the right audience at the right time.</p>
+      <span class="service-tag">From ₹5,000/mo</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📱</span>
+      <h3>Social Media Content</h3>
+      <p>Scroll-stopping reels, graphics, and captions crafted for Instagram, Facebook, LinkedIn and more — consistently, every week.</p>
+      <span class="service-tag">From ₹3,500/mo</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔍</span>
+      <h3>SEO Optimization</h3>
+      <p>Rank higher on Google, drive organic traffic, and get discovered by customers who are actively searching for your services.</p>
+      <span class="service-tag">From ₹4,000/mo</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">✏️</span>
+      <h3>Logo & Brand Design</h3>
+      <p>A professional brand identity that makes you look established from day one. Logo, palette, typography and brand guide included.</p>
+      <span class="service-tag">From ₹2,500</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤖</span>
+      <h3>AI Chatbot & Tools</h3>
+      <p>Automate customer support, qualify leads 24/7, and save hours of manual work with custom AI chatbots built for your business.</p>
+      <span class="service-tag">From ₹6,000</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section style="padding: 6rem 5vw;">
+  <div id="why">
+    <div class="why-visual reveal">
+      <div class="why-card c1">
+        <div class="why-card-num">150+</div>
+        <p>Websites launched across India</p>
+      </div>
+      <div class="why-card c2">
+        <div class="why-card-num">5×</div>
+        <p>Average increase in online leads</p>
+      </div>
+      <div class="why-card c3">
+        <div class="why-card-num">₹0</div>
+        <p>Hidden costs. Transparent pricing always.</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-label">Why NextGen Digital</div>
+      <h2 class="section-title">Built for Small Businesses. Priced Fairly. Delivered Fast.</h2>
+      <p class="section-sub">We understand the challenges Indian small businesses face. Our packages are designed to deliver maximum impact without breaking the bank.</p>
+      <ul class="why-list">
+        <li><span class="check">✓</span>No retainer lock-ins — start and stop any service anytime</li>
+        <li><span class="check">✓</span>One dedicated account manager handles everything for you</li>
+        <li><span class="check">✓</span>Results in 30 days or we extend your service for free</li>
+        <li><span class="check">✓</span>Hindi & English support — we speak your language</li>
+        <li><span class="check">✓</span>Monthly reports so you always know exactly what's happening</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-inner">
+    <div class="reveal">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">From Idea to Launch in 4 Simple Steps</h2>
+    </div>
+    <div class="process-steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Discovery Call</h3>
+          <p>We start with a free 30-minute call to understand your business, goals, and budget. No sales pitch — just honest conversation.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Strategy & Proposal</h3>
+          <p>Within 24 hours, we send a custom strategy and transparent quote. You'll know exactly what you're getting before paying a single rupee.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Design & Build</h3>
+          <p>Our team gets to work. You'll get regular updates and two rounds of revisions to ensure everything is exactly as you envisioned.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Launch & Grow</h3>
+          <p>We go live and don't disappear — ongoing support, monthly performance reviews, and strategy adjustments keep you growing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="padding: 6rem 5vw;">
+  <div class="pricing-header reveal">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Simple, Transparent Packages</h2>
+    <p class="section-sub">No surprise fees. No hidden costs. Just honest pricing for real results.</p>
+  </div>
+  <div class="pricing-grid reveal">
+    <div class="pricing-card">
+      <div class="price-label">Starter</div>
+      <div class="price-amount">₹7,999 <span>/ one-time</span></div>
+      <div class="price-desc">Perfect for businesses just starting their digital journey.</div>
+      <ul class="price-features">
+        <li>5-Page Professional Website</li>
+        <li>Logo Design (2 concepts)</li>
+        <li>Mobile Responsive</li>
+        <li>Basic SEO Setup</li>
+        <li>Contact Form Integration</li>
+        <li>1 Month Free Support</li>
+      </ul>
+      <a href="#contact" class="price-btn price-btn-outline">Get Started</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="price-label">Growth</div>
+      <div class="price-amount">₹14,999 <span>/ one-time + ₹4,999/mo</span></div>
+      <div class="price-desc">For businesses ready to scale with a full digital presence.</div>
+      <ul class="price-features">
+        <li>Everything in Starter</li>
+        <li>Social Media Management (3 platforms)</li>
+        <li>Google & Meta Ads Setup</li>
+        <li>SEO — 10 Keywords</li>
+        <li>Monthly Analytics Report</li>
+        <li>WhatsApp Business Integration</li>
+        <li>Priority Support</li>
+      </ul>
+      <a href="#contact" class="price-btn price-btn-solid">Start Growing →</a>
+    </div>
+    <div class="pricing-card">
+      <div class="price-label">AI Power</div>
+      <div class="price-amount">₹24,999 <span>/ one-time + ₹7,999/mo</span></div>
+      <div class="price-desc">The complete package with AI automation for serious businesses.</div>
+      <ul class="price-features">
+        <li>Everything in Growth</li>
+        <li>Custom AI Chatbot</li>
+        <li>Lead Generation Funnel</li>
+        <li>Automated Follow-Up System</li>
+        <li>SEO — 25 Keywords</li>
+        <li>Bi-weekly Strategy Calls</li>
+        <li>Dedicated Account Manager</li>
+      </ul>
+      <a href="#contact" class="price-btn price-btn-outline">Let's Talk</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-section">
+  <div class="cta-inner reveal">
+    <h2>Ready to Grow Your Business Online?</h2>
+    <p>Join 150+ small businesses who trust NextGen Digital to power their growth. Let's build something great together.</p>
+    <a href="#contact" class="btn-primary">Book a Free Strategy Call</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" style="padding: 6rem 5vw;">
+  <div style="max-width: 900px; margin: 0 auto;">
+    <div class="reveal" style="margin-bottom: 3rem;">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Start a Conversation</h2>
+      <p class="section-sub">Reach out anytime. We typically respond within 2 hours during business hours.</p>
+    </div>
+    <div class="contact-wrap reveal">
+      <div>
+        <div class="contact-info-cards">
+          <a href="tel:7011793054" class="contact-info-card">
+            <div class="ci-icon">📞</div>
+            <div>
+              <div class="ci-label">Call Us</div>
+              <div class="ci-value">+91 7011793054</div>
+            </div>
+          </a>
+          <a href="mailto:onilnesales.nextgen@gmail.com" class="contact-info-card">
+            <div class="ci-icon">✉️</div>
+            <div>
+              <div class="ci-label">Email Us</div>
+              <div class="ci-value">onilnesales.nextgen@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://wa.me/917011793054" class="contact-info-card" target="_blank">
+            <div class="ci-icon">💬</div>
+            <div>
+              <div class="ci-label">WhatsApp</div>
+              <div class="ci-value">Chat with us instantly</div>
+            </div>
+          </a>
+          <div class="contact-info-card" style="cursor: default;">
+            <div class="ci-icon">🕐</div>
+            <div>
+              <div class="ci-label">Business Hours</div>
+              <div class="ci-value">Mon–Sat, 9 AM – 7 PM IST</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Rahul Sharma">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="rahul@mybusiness.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>Service Interested In</label>
+          <select>
+            <option value="">Select a service…</option>
+            <option>Website Design & Development</option>
+            <option>Digital Marketing</option>
+            <option>Social Media Content</option>
+            <option>SEO Optimization</option>
+            <option>Logo & Brand Design</option>
+            <option>AI Chatbot & Tools</option>
+            <option>Full Growth Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Business</label>
+          <textarea rows="4" placeholder="What does your business do? What are your main goals?"></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Next<span>Gen</span> Digital</div>
+      <p>Empowering small businesses to compete, grow, and win in the digital world. Affordable. Professional. Results-driven.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Website Design</a></li>
+        <li><a href="#services">Digital Marketing</a></li>
+        <li><a href="#services">Social Media</a></li>
+        <li><a href="#services">SEO</a></li>
+        <li><a href="#services">Logo Design</a></li>
+        <li><a href="#services">AI Chatbot</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#why">About Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:7011793054">📞 7011793054</a></li>
+        <li><a href="mailto:onilnesales.nextgen@gmail.com">✉️ Email Us</a></li>
+        <li><a href="https://wa.me/917011793054">💬 WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 NextGen Digital. All rights reserved.</span>
+    <span>Made with ❤️ for Indian Small Businesses</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Form submit
+  function handleSubmit() {
+    alert('✅ Thank you! We\'ll be in touch within 2 hours.\n\nFor faster response:\n📞 Call: 7011793054\n💬 WhatsApp: wa.me/917011793054');
+  }
+</script>
+
+</body>
+</html>
